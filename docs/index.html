@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scrub: remove hidden metadata from photos and documents</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>scrub</h1>
+  <p class="lead">See what your photos and documents say about you (GPS location, phone model, author name, editing time) and download clean copies. Files never leave your browser.</p>
+
+  <label class="drop" id="drop">
+    <b>Drop files here</b> or click to choose
+    <span>JPEG · PNG · WebP · Word · Excel · PowerPoint</span>
+    <input type="file" id="files" multiple accept=".jpg,.jpeg,.png,.webp,.docx,.xlsx,.pptx,.pdf,image/jpeg,image/png,image/webp">
+  </label>
+
+  <div id="bar" class="bar" hidden>
+    <span id="summary"></span>
+    <button id="all" class="primary">Download all clean (.zip)</button>
+  </div>
+
+  <div id="list"></div>
+
+  <details class="about">
+    <summary>What gets removed, and what doesn't</summary>
+    <ul>
+      <li><b>Photos:</b> EXIF (GPS, camera and serial number, times), XMP and edit history, IPTC, comments, embedded thumbnails, and data hidden after the image (motion photos). The picture itself isn't re-encoded, so quality is identical. Rotation is kept.</li>
+      <li><b>Office files:</b> author, last-saved-by, company, template, editing time, title, custom properties, comment and tracked-change names and dates, metadata in pasted photos, and timestamps inside the file.</li>
+      <li><b>Not touched:</b> the visible content. Names typed into the text, faces, street signs and reflections in photos are still there.</li>
+      <li><b>PDFs:</b> use the command-line version (<code>python -m scrub clean file.pdf</code>).</li>
+    </ul>
+  </details>
+
+  <footer>Same rules as the <code>scrub</code> Python CLI. <a href="https://github.com/zetatg/scrub">Source</a></footer>
+</main>
+<template id="card">
+  <article class="card">
+    <header>
+      <img class="thumb" alt="" hidden>
+      <div class="meta">
+        <div class="name"></div>
+        <div class="sub"></div>
+      </div>
+      <button class="dl">Download clean</button>
+    </header>
+    <table class="found"></table>
+  </article>
+</template>
+<script type="module" src="app.js"></script>
+</body>
+</html>

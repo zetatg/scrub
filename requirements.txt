@@ -1,0 +1,3 @@
+# Nothing needed for photos and Office files (standard library only).
+# Optional, for PDFs:
+pypdf>=4
